@@ -1,24 +1,28 @@
 @echo off
 rem ============================================================
-rem  BLACK VEIN - C native build (MinGW-w64 gcc, C11)
-rem  Output: black_vein.exe (statically linked, no DLL needed)
+rem  BLACK VEIN - C++ native build (MinGW-w64 g++, static link)
+rem  Output: black_vein.exe (self-contained, double-click to run)
 rem ============================================================
 setlocal
 cd /d "%~dp0"
 
 set "TC="
-if exist "C://bvtc//ucrt64//bin//gcc.exe" set "TC=C://bvtc//ucrt64"
-if not defined TC if exist "%~dp0_toolchain\msys\ucrt64\bin\gcc.exe" set "TC=%~dp0_toolchain\msys\ucrt64"
+if exist "%~dp0_toolchain\msys\ucrt64\bin\g++.exe" set "TC=%~dp0_toolchain\msys\ucrt64"
+if exist "C://bvtc//ucrt64//bin//g++.exe" set "TC=C://bvtc//ucrt64"/r/nif not defined TC goto notc
 
-if defined TC set "PATH=%TC%\bin;%PATH%"
-if defined TC set "CC=%TC%\bin\gcc.exe"
-if not defined TC set "CC=gcc"
+rem g++ must see its own bin on PATH, otherwise cc1plus is not found
+set "PATH=%TC%\bin;%PATH%"
+set "CXX=%TC%\bin\g++.exe"
 
-echo [1/2] compiling with %CC% ...
-"%CC%" -std=c11 -O2 -ffast-math -static -o black_vein.exe src\main.c src\world.c src\mesh.c src\render.c src\game.c src\hud.c -lopengl32 -lgdi32 -luser32
+echo [1/2] compiling with %TC% ...
+"%CXX%" -std=c++17 -O2 -ffast-math -static -o black_vein.exe src\main.cpp src\world.cpp src\mesh.cpp src\render.cpp src\game.cpp src\hud.cpp -lopengl32 -lgdi32 -luser32
 if errorlevel 1 goto fail
 
 echo [2/2] done: black_vein.exe
+goto end
+
+:notc
+echo No MinGW-w64 toolchain found. Install it, or put g++ on PATH.
 goto end
 
 :fail
