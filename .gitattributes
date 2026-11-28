@@ -1,0 +1,8 @@
+* text=auto
+
+# 本项目为 C++ 实现：让 GitHub 语言统计把 .cpp / .h 都算作 C++
+*.cpp linguist-language=C++
+*.h   linguist-language=C++
+
+# 构建脚本单独归类
+*.bat linguist-language=Batchfile
