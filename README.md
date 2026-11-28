@@ -1,5 +1,9 @@
 # 黑脉 · 感染区 —— C++ 原生版
 
+![营地井口](shots/final-camp.png)
+
+![地下集散厅](shots/final-hall.png)
+
 网页版 v11 的 C++ 重制，**零第三方依赖**：只用 Win32 + OpenGL 1.1 固定管线 + GDI 造字，
 不用 GLFW / SDL / raylib / DirectX，也不需要任何资源文件（贴图全部在启动时程序化生成）。
 
