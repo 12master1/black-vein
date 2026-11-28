@@ -1,5 +1,7 @@
 # 黑脉 · 感染区 —— C++ 原生版
 
+**技术栈：C++17 / Win32 API / OpenGL 1.1（固定管线）/ GDI**
+
 ![营地井口](shots/final-camp.png)
 
 ![地下集散厅](shots/final-hall.png)
